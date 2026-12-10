@@ -39,8 +39,8 @@ The plan lead wants to plan one priority, from "which move?" to dated action ste
 5. **Preview, then add.** Show every step grouped under the priority, for example:
    - P2 · New step: "Run 20-minute fluency groups 4 days a week in grades 3-5" · owner Ms. Rivera · due 2027-01-15 · moves: grade 3-5 reading proficiency · From: WWC practice guide
    Then ask "Should I add these? (yes / change something)". Wait for a separate yes.
-6. **Add.** After the yes, call `add_step` once per approved step (`priorityId`, `text`, `dueDate`, `ownerId`). Only the plan lead can set a due date; if Plan.School refuses a date, add the step without it and say so. Report what was added and anything refused (Rule 6).
-7. **Offer the next step line.** Offer to save the first step as the priority's "What will you do next?" line with `set_next_step`. It needs a rating for the current season; if there is none, say the line can be added after the priority is rated. Save it only after a separate yes.
+6. **Add.** After the yes, call `add_step` once per approved step (`priorityId`, `text`, `dueDate`, `ownerId`). Only the plan lead can set a due date; if Plan.School refuses a date, add the step without it and say so. Report what was added and anything refused (Rule 6). If `add_step` is not among your tools, this connection is read-only: show the steps as a list to paste and say the plan lead can reconnect Plan.School with changes allowed.
+7. **Offer the next step line.** Offer to save the first step as the priority's "What will you do next?" line with `set_next_step`. It needs a rating for the current season; if there is none, say the line can be added after the priority is rated. Save it only after a separate yes. If `set_next_step` is not among your tools, this connection is read-only: show the line to paste and say the plan lead can reconnect Plan.School with changes allowed.
 8. **Close.** End with the link https://plan.school/plan so they can check the steps.
 
 ## Tools this skill uses
