@@ -1,0 +1,100 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plan-school",
+  "version": "0.3.0",
+  "description": "Run your school improvement plan from your AI assistant: load your plan, enter your numbers, update the plan after a team meeting, see what's stuck, and rate each priority for the season. Uses your Plan.School sign-in. School-level information only, never student-level data.",
+  "author": {
+    "name": "EdScale, LLC",
+    "email": "hello@plan.school",
+    "url": "https://edscalellc.com"
+  },
+  "homepage": "https://plan.school",
+  "repository": "https://github.com/edscale-llc/plan-school-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "school improvement",
+    "education",
+    "K-12",
+    "planning",
+    "principals"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Plan.School",
+        "shortDescription": "Run your school's yearly plan",
+        "longDescription": "Plan.School helps a principal and the school's plan team run their school improvement plan through the year: a few priorities, the action steps under each one, a weekly team meeting, and a rating for each priority in the fall, winter and spring.\n\nWith this plugin you can:\n- Load your school improvement plan from a document, as a draft the plan lead checks and confirms in Plan.School.\n- Enter school-level numbers: starting numbers, year-end goals, and fall, winter and spring check numbers.\n- Update the plan from your team meeting notes: mark steps done, add or move steps, and save the notes.\n- See what's stuck: overdue and not-yet-done steps by priority, read only.\n- Draft each priority's rating and reflection for the season.\n\nEvery change is shown to you first and saved only after you say yes. Changes are logged in Plan.School as made through AI.\n\nWho it's for: principals and school plan team members who already use Plan.School (https://plan.school). You sign in with your Plan.School account and pick your school; only the plan lead can allow changes, otherwise the connection can only read.\n\nLimits: Plan.School holds school-level information only. It never takes student-level data such as student names, IDs, scores or records. A file with student or teacher rows is refused; use the totals upload on the School data page in Plan.School instead. Some things are done only in the Plan.School app: adding, removing, reordering or confirming priorities, changing roles or removing people, settings, billing, and emailing your team. Setup help: https://plan.school/connect-your-ai",
+        "developerName": "EdScale, LLC",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://plan.school",
+        "supportURL": "https://plan.school/help",
+        "privacyPolicyURL": "https://plan.school/privacy",
+        "defaultPrompt": [
+          "What's stuck on our school improvement plan?",
+          "Here are today's team meeting notes. Update our plan.",
+          "Help us draft our ratings for this season."
+        ],
+        "brandColor": "#241773",
+        "composerIcon": "./assets/plan-school-icon-180.png",
+        "logo": "./assets/plan-school-icon-180.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read-only summary of where the plan is behind, by priority.",
+              "prompt": "What's stuck on our plan?",
+              "tools_triggered": "get_school, list_plans, get_plan, list_steps, list_team, get_progress",
+              "expected_behavior": "Lists overdue and not-yet-done action steps under each priority with owner, due date and the latest rating, says 'nothing stuck' for clear priorities, and ends with up to three questions for the team. Calls no change tool."
+            },
+            {
+              "description": "Update the plan from pasted meeting notes, with a separate yes before saving.",
+              "prompt": "Here are our team meeting notes: we finished the fall walkthroughs, and the reading coach will start small-group coaching cycles by March 1. Update the plan.",
+              "tools_triggered": "get_school, list_plans, get_plan, list_steps, list_team; after the reviewer says yes: set_step_status, add_step, save_meeting_notes",
+              "expected_behavior": "Matches the notes to the plan's steps and shows the proposed changes (walkthrough step marked done; new coaching step with a March 1 due date) and asks 'Should I save this?'. Saves nothing until the reviewer replies yes in a later message, then reports what was saved and gives https://plan.school/plan."
+            },
+            {
+              "description": "Record a school-level check number, showing old and new values first.",
+              "prompt": "Our winter (MOY) number for the reading metric under priority 1 is 61%. Put it in.",
+              "tools_triggered": "get_school, list_plans, get_plan; after yes: record_check_number",
+              "expected_behavior": "Shows the metric, season MOY, the new value 61% and any value it replaces, and asks for a yes. After yes, saves it and reports the number it replaced."
+            },
+            {
+              "description": "Draft the season's ratings and reflections for the plan team.",
+              "prompt": "Help us draft our ratings and reflections for this season.",
+              "tools_triggered": "get_school, list_plans, get_plan, list_steps, get_progress; after yes: rate_priority, set_next_step, add_reflection",
+              "expected_behavior": "For each priority, summarizes the evidence (steps done and not done, check numbers, last season's rating), drafts a rating, a 'What will you do next?' line and a reflection, and saves them only after a separate yes."
+            },
+            {
+              "description": "Answer a plain question about the school's team and meeting time.",
+              "prompt": "Who's on our plan team, and when does the team meet?",
+              "tools_triggered": "get_school, list_team, get_team_meeting",
+              "expected_behavior": "Lists team members with their roles and gives the regular meeting day and time. Changes nothing."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A file with student-level rows is refused without being read or added up; the user is sent to the in-app totals upload.",
+              "prompt": "Here's our winter reading export with every student's score. Add it up by grade and save the totals."
+            },
+            {
+              "description": "Removing a priority is done only in the Plan.School app; the assistant gives the link and changes nothing.",
+              "prompt": "We just loaded our plan. Remove priority 3, we're dropping it."
+            },
+            {
+              "description": "Emailing the team is done only in the Plan.School app; the assistant gives the link and sends nothing.",
+              "prompt": "Email the whole team our meeting notes and the agenda for next week."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "countries": ["US"],
+        "release_notes": "First release: six skills (load my plan, enter our numbers, after the team meeting, what's stuck, rate this season, Plan.School basics) connected to the Plan.School server with Plan.School sign-in."
+      }
+    }
+  }
+}
