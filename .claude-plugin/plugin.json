@@ -1,8 +1,8 @@
 {
   "name": "plan-school",
   "displayName": "Plan.School",
-  "version": "0.3.0",
-  "description": "Run your school improvement plan from Claude: load your plan, enter your numbers, update the plan after a team meeting, see what's stuck, and rate each priority for the season. Uses your Plan.School sign-in. School-level information only, never student-level data.",
+  "version": "0.4.0",
+  "description": "Run your school improvement plan from Claude: load your plan, enter your numbers, update the plan after a team meeting, see what's stuck, rate each priority for the season, and plan a priority's steps with EdScale's research. Uses your Plan.School sign-in. School-level information only, never student-level data.",
   "author": {
     "name": "EdScale, LLC",
     "url": "https://edscalellc.com"

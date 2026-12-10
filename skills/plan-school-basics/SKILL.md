@@ -1,11 +1,11 @@
 ---
 name: plan-school-basics
-description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo or settings that the other Plan.School skills (after-team-meeting, whats-stuck, load-my-plan, enter-our-numbers, rate-this-season) don't cover. Use for things like "make Ms. Park the plan lead", "remove Mr. Chen from the team", "add a fourth priority", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "resend her invite", "upload our school logo", "put back the step we removed", "who's on our team?", "when does our team meet?" or "show our plan audit". Says what Claude can and can't do, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
+description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo or settings that the other Plan.School skills (after-team-meeting, whats-stuck, load-my-plan, enter-our-numbers, rate-this-season, plan-my-steps) don't cover. Use for things like "make Ms. Park the plan lead", "remove Mr. Chen from the team", "add a fourth priority", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "resend her invite", "upload our school logo", "put back the step we removed", "who's on our team?", "when does our team meet?" or "show our plan audit". Says what Claude can and can't do, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
 ---
 
 # Plan.School basics
 
-Use this for any Plan.School request that none of the other five skills covers. If the request fits one of them (a meeting update, what's stuck, loading a plan, entering numbers, rating a season), use that skill instead; its rules match these.
+Use this for any Plan.School request that none of the other six skills covers. If the request fits one of them (a meeting update, what's stuck, loading a plan, entering numbers, rating a season, planning a priority's steps), use that skill instead; its rules match these.
 
 > **A request is not the yes.** Even when the person types the exact change ("Invite jane@school.org", "Use this logo", "Put that step back"), first show the exact change (old → new, or exactly what will be added or sent) and ask "Should I save this?". Call a change tool only after a separate yes in a later message.
 

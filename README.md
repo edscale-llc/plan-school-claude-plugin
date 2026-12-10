@@ -4,7 +4,7 @@ Plan.School is EdScale's app for running a school improvement plan through the y
 
 ## What it does
 
-It connects Claude to your school's Plan.School plan (at `https://plan.school/mcp`) and adds six skills:
+It connects Claude to your school's Plan.School plan (at `https://plan.school/mcp`) and adds seven skills:
 
 | Skill | Say something like | What Claude does |
 |---|---|---|
@@ -13,6 +13,7 @@ It connects Claude to your school's Plan.School plan (at `https://plan.school/mc
 | Load my plan | "Load my plan" (and paste or upload your school improvement plan) | Turns your plan into Plan.School's priorities, steps and measures in your own words, shows you a preview, and loads it as a draft after the plan lead says yes. The plan lead then confirms it in Plan.School. It never loads over a plan you have already confirmed or edited. |
 | Enter our numbers | "Here are our MOY numbers" | Puts school-level numbers in the right place: starting numbers and year-end goals, fall, winter and spring check numbers, and a season's totals by grade. Shows each number and the one it replaces, and saves after you say yes. It never takes a file with student or teacher rows; it sends you to the totals upload on the School data page instead. |
 | Rate this season | "Help us get ready for MOY ratings" | Compares each priority with last season, drafts a rating, a "What will you do next?" line and a reflection, and saves them after you say yes. |
+| Plan my steps | "Help me plan the steps for our reading priority" | Asks you one question at a time, each with a suggested answer, about one priority. Checks EdScale's research library to show 2-3 options with their evidence ratings and sources, marks a pick, then drafts 4-8 dated steps with owners and adds them after you say yes. This school year only. Research is part of Plan.School trial and paid plans. |
 | Plan.School basics | "Make Ms. Park the plan lead", "Add a fourth priority", "Invite our new coach", "Upload our logo" | Covers any other Plan.School request: says what Claude can and can't do, gives the https://plan.school/plan link for things done in the app, and for the few things it can do (invite or re-invite a teammate with the plan lead's yes, set the school logo, put back a removed step) shows the change and saves it after you say yes. |
 
 ## How to use it
@@ -25,7 +26,7 @@ Claude always shows proposed changes and waits for your "yes" before it saves an
 
 ## What data it sends
 
-The plugin itself is only instructions for Claude; it holds no code, no keys and no data. When you use it, Claude reads your school's plan from Plan.School (priorities, metrics, action steps, team names and roles, ratings, reflections, meeting agendas and notes) and, with your yes, sends back the changes you approved. Every change is logged in Plan.School as made through the AI.
+The plugin itself is only instructions for Claude; it holds no code, no keys and no data. When you use it, Claude reads your school's plan from Plan.School (priorities, metrics, action steps, team names and roles, ratings, reflections, meeting agendas and notes), reads short excerpts from EdScale's research library when you plan steps, and, with your yes, sends back the changes you approved. Every change is logged in Plan.School as made through the AI.
 
 Plan.School holds school-level information only. It never takes student-level data: no student names, IDs, scores or records. If notes or a plan you paste include any, Claude leaves them out of what it saves and tells you. If you offer a file with student or teacher rows, Claude does not read or add it up; use the totals upload on the School data page in Plan.School, which adds it up in your browser.
 
