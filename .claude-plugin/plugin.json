@@ -1,0 +1,23 @@
+{
+  "name": "plan-school",
+  "displayName": "Plan.School",
+  "version": "0.3.0",
+  "description": "Run your school improvement plan from Claude: load your plan, enter your numbers, update the plan after a team meeting, see what's stuck, and rate each priority for the season. Uses your Plan.School sign-in. School-level information only, never student-level data.",
+  "author": {
+    "name": "EdScale, LLC",
+    "url": "https://edscalellc.com"
+  },
+  "homepage": "https://plan.school",
+  "repository": "https://github.com/edscale-llc/plan-school-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "school improvement",
+    "education",
+    "K-12",
+    "planning",
+    "principals"
+  ],
+  "icon": "./assets/plan-school-icon-180.png",
+  "privacyPolicyUrl": "https://plan.school/privacy",
+  "documentationUrl": "https://plan.school/connect-your-ai"
+}
