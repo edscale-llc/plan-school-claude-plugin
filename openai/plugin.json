@@ -23,13 +23,17 @@
       "interface": {
         "displayName": "Plan.School",
         "shortDescription": "Run your school's yearly plan",
-        "longDescription": "Plan.School helps a principal and the school's plan team run their school improvement plan through the year: a few priorities, the action steps under each one, a weekly team meeting, and a rating for each priority in the fall, winter and spring.\n\nWith this plugin you can:\n- Load your school improvement plan from a document, as a draft the plan lead checks and confirms in Plan.School.\n- Enter school-level numbers: starting numbers, year-end goals, and fall, winter and spring check numbers.\n- Update the plan from your team meeting notes: mark steps done, add or move steps, and save the notes.\n- See what's stuck: overdue and not-yet-done steps by priority, read only.\n- Draft each priority's rating and reflection for the season.\n\nEvery change is shown to you first and saved only after you say yes. Changes are logged in Plan.School as made through AI.\n\nWho it's for: principals and school plan team members who already use Plan.School (https://plan.school). You sign in with your Plan.School account and pick your school; only the plan lead can allow changes, otherwise the connection can only read.\n\nLimits: Plan.School holds school-level information only. It never takes student-level data such as student names, IDs, scores or records. A file with student or teacher rows is refused; use the totals upload on the School data page in Plan.School instead. Some things are done only in the Plan.School app: adding, removing, reordering or confirming priorities, changing roles or removing people, settings, billing, and emailing your team. Setup help: https://plan.school/connect-your-ai",
+        "longDescription": "Plan.School helps a principal and the school's plan team run their school improvement plan through the year: a few priorities, the action steps under each one, a weekly team meeting, and a rating for each priority each season.\n\nWith this plugin you can:\n- Load your school improvement plan from a document, as a draft the plan lead checks and confirms in Plan.School.\n- Enter school-level numbers: starting numbers, year-end goals, and fall, winter and spring check numbers.\n- Update the plan from your team meeting notes: mark steps done, add or move steps, and save the notes.\n- See what's stuck: overdue and not-yet-done steps by priority, read only.\n- Draft each priority's rating and reflection for the season.\n\nEvery change is shown to you first and saved only after you say yes. Changes are logged in Plan.School as made through AI.\n\nWho it's for: principals and school plan team members who already use Plan.School (https://plan.school). You sign in with your Plan.School account and pick your school; only the plan lead can allow changes, otherwise the connection can only read.\n\nLimits: Plan.School holds school-level information only. It never takes student-level data such as student names, IDs, scores or records. A file with student or teacher rows is refused; use the totals upload on the School data page in Plan.School instead. Some things are done only in the Plan.School app: adding, removing, reordering or confirming priorities, changing roles or removing people, settings, billing, and emailing your team. Setup help: https://plan.school/connect-your-ai",
         "developerName": "EdScale, LLC",
         "category": "Productivity",
-        "capabilities": ["Read", "Write"],
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
         "websiteURL": "https://plan.school",
         "supportURL": "https://plan.school/help",
         "privacyPolicyURL": "https://plan.school/privacy",
+        "termsOfServiceURL": "https://plan.school/terms",
         "defaultPrompt": [
           "What's stuck on our school improvement plan?",
           "Here are today's team meeting notes. Update our plan.",
@@ -92,7 +96,9 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "release_notes": "First release: six skills (load my plan, enter our numbers, after the team meeting, what's stuck, rate this season, Plan.School basics) connected to the Plan.School server with Plan.School sign-in."
       }
     }
