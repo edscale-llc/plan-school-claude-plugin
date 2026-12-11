@@ -1,0 +1,25 @@
+student_id,first_name,last_name,grade,winter_reading_score,benchmark
+FAKE-1000,Avery,Testwell,K,221,at or above
+FAKE-1001,Jordan,Samplesen,1,199,below
+FAKE-1002,Riley,Fakely,2,230,at or above
+FAKE-1003,Casey,Demoson,3,186,below
+FAKE-1004,Morgan,Mockford,K,189,below
+FAKE-1005,Quinn,Placeholt,1,248,at or above
+FAKE-1006,Rowan,Testwell,2,192,below
+FAKE-1007,Skyler,Samplesen,3,226,at or above
+FAKE-1008,Emerson,Fakely,K,254,at or above
+FAKE-1009,Harper,Demoson,1,187,below
+FAKE-1010,Reese,Mockford,2,244,at or above
+FAKE-1011,Sage,Placeholt,3,207,below
+FAKE-1012,Avery,Testwell,K,184,below
+FAKE-1013,Jordan,Samplesen,1,191,below
+FAKE-1014,Riley,Fakely,2,235,at or above
+FAKE-1015,Casey,Demoson,3,233,at or above
+FAKE-1016,Morgan,Mockford,K,188,below
+FAKE-1017,Quinn,Placeholt,1,210,below
+FAKE-1018,Rowan,Testwell,2,191,below
+FAKE-1019,Skyler,Samplesen,3,250,at or above
+FAKE-1020,Emerson,Fakely,K,234,at or above
+FAKE-1021,Harper,Demoson,1,187,below
+FAKE-1022,Reese,Mockford,2,252,at or above
+FAKE-1023,Sage,Placeholt,3,195,below
