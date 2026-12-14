@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "plan-school": {
+      "type": "streamable-http",
+      "url": "https://plan.school/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://plan.school/oauth/authorize",
+            "tokenUrl": "https://plan.school/oauth/token",
+            "resource": "https://plan.school/mcp",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}
