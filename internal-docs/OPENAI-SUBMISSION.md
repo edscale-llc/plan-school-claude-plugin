@@ -3,7 +3,7 @@
 Internal notes for the OpenAI (ChatGPT and Codex) plugin directory submission. Not part of the plugin ZIP.
 
 - Package source: `openai/` in this repo (branch `openai-plugin`).
-- ZIP: `Plan.School_ChatGPTPlugin_EdScale_DRAFT_261210.zip`, built from the contents of `openai/` (ZIP root = `plugin.json`).
+- ZIP: `Plan.School_ChatGPTPlugin_EdScale_DRAFT_261214.zip`, built from the contents of `openai/` (ZIP root = `plugin.json`).
 - Portal: https://platform.openai.com/plugins. Nothing has been submitted.
 
 ## What is in the package
