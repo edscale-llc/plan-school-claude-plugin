@@ -23,7 +23,7 @@ The principal pastes or describes what happened at the plan team meeting. You tu
 1. **Find the plan.** Call `get_school`, then `list_plans` and pick this year's plan (status `active`; ask if there is more than one). Call `get_plan` with its `planId` for the priorities and their ids, `list_steps` for the action steps and their ids, and `list_team` for the team's names and ids (so you can match "Ms. Rivera will do it" to an owner id).
 2. **Find the meeting.** Call `get_meeting` with today's date (YYYY-MM-DD) if the person says "today's meeting", or the date they name. If there was no meeting on that date, call `get_meeting` with no date and use its previous meeting date, and say which date you are using. Keep the notes `version` it returns; `save_meeting_notes` needs it.
 3. **Clean the notes.** Remove any student-level detail (Rule 1) before you do anything else with them, and note what kind of detail you removed.
-4. **Match the notes to the plan.** First, whether the meeting took place: if the notes show it did and Plan.School doesn't have it marked held, include that (`mark_meeting_held`, on or after the meeting's day). It can be undone (`undo: true`). It also closes the district's required meeting date it falls in, if there is one; tell the person which. Then, for each priority, work out:
+4. **Match the notes to the plan.** First, whether the meeting took place: if the notes show it did and Plan.School doesn't have it marked held, include that (`mark_meeting_held`, on or after the meeting's day). It can be undone (`undo: true`). It also closes the district's required meeting date it falls in, if there is one: call `list_required_dates` first and name that date in the proposed changes. Then, for each priority, work out:
    - Steps that are now done, or not done yet (`set_step_status`: `done` or `not_yet`).
    - New steps the team agreed to, with an owner and due date if the notes give them (`add_step`).
    - Steps whose text, due date or owner changed (`update_step`). Say the old and new date when a date moves.
@@ -41,7 +41,7 @@ The principal pastes or describes what happened at the plan team meeting. You tu
    - Agenda for 2026-12-16 · Change item: "Walkthrough data" to "Walkthrough trends, K-2"
    - P3 · Make a step from the action item: "Order the family night books" · owner Mr. Chen · due 2027-01-08
    - Agenda for 2026-12-16 · Take off: "Old business" (I'll ask once more before it goes)
-   - Meeting on 2026-12-09: mark it held
+   - Meeting on 2026-12-09: mark it held (also closes the district's "Winter progress meeting" date)
    - Meeting notes for 2026-12-09: attendees, summary, 2 decisions
    Then the student-detail line from Rule 1, if any, and "Should I save these? (yes / change something)".
 6. **Wait for yes.** Do not call any change tool before it.
@@ -50,6 +50,6 @@ The principal pastes or describes what happened at the plan team meeting. You tu
 
 ## Tools this skill uses
 
-Read: `get_school`, `list_plans`, `get_plan`, `list_steps`, `list_team`, `get_meeting`.
+Read: `get_school`, `list_plans`, `get_plan`, `list_steps`, `list_team`, `get_meeting`, `list_required_dates`.
 Change (only after "yes"): `mark_meeting_held`, `set_step_status`, `add_step`, `update_step`, `remove_step`, `save_meeting_notes`, `add_action_item`, `update_action_item`, `remove_action_item`, `make_step_from_action_item`, `add_agenda_item`, `update_agenda_item`, `remove_agenda_item`; `invite_teammate` and `resend_invite` only with the plan lead's yes.
 Never: emailing the agenda or notes, or deleting a step for good.

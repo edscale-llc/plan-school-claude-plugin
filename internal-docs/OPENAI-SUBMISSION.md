@@ -4,7 +4,7 @@ Internal notes for the OpenAI (ChatGPT and Codex) plugin directory submission. N
 
 - Package source: `openai/` in this repo.
 - ZIP: `Plan.School_ChatGPTPlugin_EdScale_DRAFT_261223.zip`, built from the contents of `openai/` (ZIP root = `plugin.json`).
-- Portal: https://platform.openai.com/plugins. An earlier package is in review. 0.6.0 is an update: upload it only after the server's new tools are live and the portal has rescanned them, because its skills name those tools and its second negative test changed.
+- Portal: https://platform.openai.com/plugins.
 
 ## What is in the package
 
@@ -57,7 +57,7 @@ Run each with the demo account before submitting.
 
 ## Tool annotations
 
-OpenAI's plugin guidelines (section 6.3) now say each tool must set `readOnlyHint`, `destructiveHint` and `openWorldHint` as explicit true/false values, and that **annotation justifications are no longer required**. The portal reads the values from the live server when it scans tools. A separate Plan.School server change adds `openWorldHint` (expected `false` for every tool: each one is confined to the signed-in school's account). Before submitting, rescan in the portal and check every tool shows all three hints. Write tools that replace a value (`record_check_number`, `record_month_number`, `set_metric_targets`, `accept_suggested_start`, `update_metric`, `update_priority_wording`, `update_reflection`, `edit_why_stuck`, `save_report_section`, `set_school_logo`, `remove_step`) and tools that remove or can't be undone (`remove_priority`, `delete_metric`, `delete_reflection`, `remove_agenda_item`, `remove_action_item`, `close_culture_survey`, `apply_stop_list`) need `destructiveHint: true` under OpenAI's rule that "overwriting" counts as destructive even when undoable; `invite_teammate` and `resend_invite` send an email, so check those too. If the portal raises a finding anyway, a short justification can be given in an appeal.
+OpenAI's plugin guidelines (section 6.3) now say each tool must set `readOnlyHint`, `destructiveHint` and `openWorldHint` as explicit true/false values, and that **annotation justifications are no longer required**. The portal reads the values from the live server when it scans tools. A separate Plan.School server change adds `openWorldHint` (expected `false` for every tool: each one is confined to the signed-in school's account). Before submitting, rescan in the portal and check every tool shows all three hints. Write tools that replace a value (`record_check_number`, `record_month_number`, `set_metric_targets`, `accept_suggested_start`, `update_metric`, `update_priority_wording`, `update_reflection`, `edit_why_stuck`, `save_report_section`, `set_school_logo`, `remove_step`) and tools that remove or can't be undone (`remove_priority`, `delete_metric`, `delete_reflection`, `remove_agenda_item`, `remove_action_item`, `open_culture_survey`, `close_culture_survey`, `apply_stop_list`, `mark_required_date_done`), plus `reorder_priorities`, `set_priority_owner`, `set_team_meeting_schedule` and `mark_meeting_held`, need `destructiveHint: true` under OpenAI's rule that "overwriting" counts as destructive even when undoable; `invite_teammate` and `resend_invite` send an email, so check those too. If the portal raises a finding anyway, a short justification can be given in an appeal.
 
 ## Things that conflict or need checking
 

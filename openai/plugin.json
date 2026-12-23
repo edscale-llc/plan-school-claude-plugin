@@ -56,7 +56,7 @@
               "description": "Update the plan from pasted meeting notes, with a separate yes before saving.",
               "prompt": "Here are our team meeting notes: we finished the fall walkthroughs, and the reading coach will start small-group coaching cycles by March 1. Update the plan.",
               "tools_triggered": "get_school, list_plans, get_plan, list_steps, list_team, get_meeting; after the reviewer says yes: set_step_status, add_step, save_meeting_notes, and mark_meeting_held if the meeting isn't marked held yet",
-              "expected_behavior": "Matches the notes to the plan's steps and shows the proposed changes (walkthrough step marked done; new coaching step with a March 1 due date; the meeting notes) and asks 'Should I save this?'. Saves nothing until the reviewer replies yes in a later message, then reports what was saved and gives https://plan.school/plan."
+              "expected_behavior": "Matches the notes to the plan's steps and shows the proposed changes (walkthrough step marked done; new coaching step with a March 1 due date; the meeting notes; the meeting marked held, if it isn't already) and asks 'Should I save this?'. Saves nothing until the reviewer replies yes in a later message, then reports what was saved and gives https://plan.school/plan."
             },
             {
               "description": "Record a school-level check number, showing old and new values first.",
