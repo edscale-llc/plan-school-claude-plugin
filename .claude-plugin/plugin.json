@@ -17,7 +17,7 @@
     "planning",
     "principals"
   ],
-  "icon": "./assets/plan-school-icon-180.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://plan.school/privacy",
   "documentationUrl": "https://plan.school/connect-your-ai"
 }
