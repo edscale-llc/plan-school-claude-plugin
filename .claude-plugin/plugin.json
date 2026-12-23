@@ -1,7 +1,7 @@
 {
   "name": "plan-school",
   "displayName": "Plan.School",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Run your school improvement plan from Claude: load your plan, enter your numbers, update the plan after a team meeting, see what's stuck, complete your progress ratings, make sense of your data, draft and fact-check your memos and reports, and plan a priority's steps with EdScale's research. Uses your Plan.School sign-in. School-level information only, never student-level data.",
   "author": {
     "name": "EdScale, LLC",
