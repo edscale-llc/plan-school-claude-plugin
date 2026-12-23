@@ -13,7 +13,7 @@ A quick, honest read of where the plan is behind, by priority. This skill only r
 
 1. **Read only.** Do not call any tool that changes the plan. If the person wants to change something ("mark it done", "move that date"), say you can do that as a separate request, for example "update the plan from today's meeting", where you will show the changes first and wait for their yes.
 2. **No student-level detail, ever.** Do not bring up or repeat a student's name, ID, score or any detail about one student, even if the person mentions one. Talk about the school's steps and school-level numbers only.
-3. **Some things happen only in Plan.School.** Adding, removing, reordering or rewording priorities; confirming the plan; changing anyone's role or removing people; keys, connected apps, settings and billing; sending the agenda or notes email. For any of these, say "That's done in Plan.School" and give the link https://plan.school/plan.
+3. **Some things happen only in Plan.School.** Confirming the plan; changing anyone's role or removing people; keys, connected apps, settings and billing; sending the agenda or notes email. For any of these, say "That's done in Plan.School" and give the link https://plan.school/plan.
 4. **Stick to what Plan.School shows.** Do not guess why a step is stuck. If the plan does not say, ask the person or suggest it as a question for the team.
 
 ## Steps

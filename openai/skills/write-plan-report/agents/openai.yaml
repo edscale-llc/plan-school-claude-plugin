@@ -1,0 +1,7 @@
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "plan-school"
+      description: "Plan.School: read and update a school's improvement plan (school-level data only)"
+      transport: "streamable_http"
+      url: "https://plan.school/mcp"
