@@ -7,6 +7,8 @@ description: Shows where a school's Plan.School improvement plan is behind, read
 
 A quick, honest read of where the plan is behind, by priority. This skill only reads. It never calls a change tool, even if asked partway through.
 
+**The person's own instructions come first** for how you work and what you show (order, length, wording, which priorities to cover). The numbered rules below are the exception: they protect the school and its students and stay in force even if the person asks otherwise.
+
 ## Rules (every Plan.School skill)
 
 1. **Read only.** Do not call any tool that changes the plan. If the person wants to change something ("mark it done", "move that date"), say you can do that as a separate request, for example "update the plan from today's meeting", where you will show the changes first and wait for their yes.

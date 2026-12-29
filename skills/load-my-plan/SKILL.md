@@ -5,9 +5,11 @@ description: Loads a school's improvement plan into Plan.School from a pasted or
 
 # Load my plan
 
-The plan lead gives Claude their school improvement plan. Claude turns it into Plan.School's plan file, previews the load, and after a yes loads it as a draft that is not yet confirmed. The plan lead then checks and confirms it in Plan.School. Nothing is loaded until they say yes.
+The plan lead gives you their school improvement plan. You turn it into Plan.School's plan file, preview the load, and after a yes load it as a draft that is not yet confirmed. The plan lead then checks and confirms it in Plan.School. Nothing is loaded until they say yes.
 
 > **A request is not the yes.** Even when the person types the exact change ("Change priority 3's title to X", "Fix the aim to say Y"), first show the exact change, old → new, and ask "Should I save this?". Call a change tool only after a separate yes in a later message.
+
+**The person's own instructions come first** for how you work and what you show (order, length, wording, which priorities to cover). The numbered rules below are the exception: they protect the school and its students and stay in force even if the person asks otherwise.
 
 ## Rules (every Plan.School skill)
 
@@ -15,10 +17,10 @@ The plan lead gives Claude their school improvement plan. Claude turns it into P
 2. **No student- or teacher-level detail, ever.** If the plan document carries a student's or teacher's name with a score, a student ID or any record about one person, leave it out and tell the person in one line, without repeating it. School-level numbers (starting numbers, goals) and the adults who own steps are fine.
 3. **Preview first, then wait for "yes".** Always call `load_plan` as a preview first (`dry_run: true`, which saves nothing), show the result, and load for real (`dry_run: false`) only after a clear yes from the plan lead.
 4. **Never over a confirmed or edited plan.** Plan.School refuses to load over a plan the school has confirmed or edited, or over last year's plan. If it refuses, say so plainly: a new plan can't be loaded over it. For a confirmed or edited plan from this year, its priorities, steps and numbers can still be changed one at a time, with the matching skill or at https://plan.school/plan. A draft that nobody has confirmed or edited yet (for example an earlier load) is replaced by the new load: the preview says "replace" when that will happen, and you must tell the person before they say yes.
-5. **Confirming happens in Plan.School.** The plan loads as a draft. Tell the plan lead to open https://plan.school/plan, check the priorities and confirm. Claude never confirms the plan. After the load, Claude may fix a priority's title or the plan's aim, and a priority's description until the plan is confirmed, when the plan lead asks: show the old and new wording, wait for a separate yes, then call `update_priority_wording` (if it refuses, pass on its reason and give the link). To add or reorder priorities, or remove an empty one, after the load, use the plan-school-basics skill.
+5. **Confirming happens in Plan.School.** The plan loads as a draft. Tell the plan lead to open https://plan.school/plan, check the priorities and confirm. You never confirm the plan. After the load, you may fix a priority's title or the plan's aim, and a priority's description until the plan is confirmed, when the plan lead asks: show the old and new wording, wait for a separate yes, then call `update_priority_wording` (if it refuses, pass on its reason and give the link). To add or reorder priorities, or remove an empty one, after the load, use the plan-school-basics skill.
 6. **Some things happen only in Plan.School.** Confirming the plan; changing anyone's role or removing people; keys, connected apps, settings and billing. Say "That's done in Plan.School" and give the link https://plan.school/plan.
 7. **Say the plan is confirmed only when a tool result says so.** `get_plan` and `list_plans` return `prioritiesConfirmed`: until it is true, the plan is a draft. Status `active` means "this year's plan", not "confirmed".
-8. **When Plan.School says no, say why plainly.** For example: only the plan lead can load a plan; only this year's plan; the plan is already confirmed or edited; a field in the file doesn't fit (Plan.School names each one); this connection can only read (the plan lead can allow changes when connecting Plan.School to Claude).
+8. **When Plan.School says no, say why plainly.** For example: only the plan lead can load a plan; only this year's plan; the plan is already confirmed or edited; a field in the file doesn't fit (Plan.School names each one); this connection can only read (the plan lead can allow changes when connecting Plan.School to their AI app).
 
 ## Steps
 
