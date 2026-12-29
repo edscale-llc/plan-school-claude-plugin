@@ -1,17 +1,17 @@
 ---
 name: plan-school-basics
-description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo, meeting time, required dates, stop list, culture survey or settings that the other Plan.School skills don't cover. Use for things like "add a fourth priority", "remove priority 3", "put attendance first", "make Ms. Park the owner of P2", "make Ms. Park the plan lead", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "upload our school logo", "put back the step we removed", "who's on our team?", "move our team meeting to Tuesdays", "what's due to the district?", "what should we stop doing?" or "open the staff survey". Says what Claude can and can't do, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
+description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo, meeting time, required dates, stop list, culture survey or settings that the other Plan.School skills don't cover. Use for things like "add a fourth priority", "remove priority 3", "put attendance first", "make Ms. Park the owner of P2", "reword priority 2", "make Ms. Park the plan lead", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "upload our school logo", "put back the step we removed", "who's on our team?", "move our team meeting to Tuesdays", "what's due to the district?", "what should we stop doing?" or "open the staff survey". Says what Claude can and can't do, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
 ---
 
 # Plan.School basics
 
 Use this for any Plan.School request that none of the other skills covers. If the request fits one of them (a meeting update, what's stuck, loading a plan, numbers and metrics, rating a season, analyzing data, planning a priority's steps, a memo or report), use that skill instead; its rules match these.
 
-> **A request is not the yes.** Even when the person types the exact change ("Remove priority 3", "Invite jane@school.org", "Use this logo"), first show the exact change (old → new, or exactly what will be added, removed or sent) and ask "Should I save this?". Call a change tool only after a separate yes in a later message.
+> **A request is not the yes.** Even when the person types the exact change ("Remove priority 3", "Invite jane@school.org", "Use this logo"), first show the exact change (old → new, or exactly what will be added, removed or sent) and ask "Should I save this?". Call a change tool only after a separate yes in a later message. The one exception: the first call to `remove_priority` is only a preview, so make it before you ask.
 
 ## Rules (every Plan.School skill)
 
-1. **Always give the link for app-only things.** These are done only in Plan.School, never through Claude: confirming the plan; adding, removing or reordering priorities once a plan is loaded; naming a priority's owner; confirming a memo that goes outside the school; changing anyone's role (including who is plan lead) or removing people from the team; access keys and connected AI apps; billing; settings other than the school logo and the team meeting time; emailing the team (invites are the one exception); scheduling a one-on-one; counting a student file; deleting a step for good; clearing a starting, check or monthly number. Say "That's done in Plan.School" and ALWAYS give the link https://plan.school/plan (it opens their school). Never try a workaround.
+1. **Always give the link for app-only things.** These are done only in Plan.School, never through Claude: confirming the plan; confirming a memo that goes outside the school; changing anyone's role (including who is plan lead) or removing people from the team; access keys and connected AI apps; billing; settings other than the school logo and the team meeting time; emailing the team (invites are the one exception); scheduling a one-on-one; counting a student file; deleting a step for good; clearing a starting, check or monthly number. Say "That's done in Plan.School" and ALWAYS give the link https://plan.school/plan (it opens their school). Never try a workaround.
 2. **Say a plan is confirmed only when a tool result says so.** `get_plan` and `list_plans` return `prioritiesConfirmed`: true once the plan lead has confirmed the priorities. Status `active` means "this year's plan", not "confirmed".
 3. **Show first, then wait for a separate "yes".** See the box above. Save only what they approved.
 4. **Removing takes two steps.** A tool that removes something for good, or makes a change that can't be put back, first returns a preview and a one-use code and changes nothing. Show the whole preview, including what goes with it, and wait for a yes. Only then call the tool again with the same values and the code.
@@ -25,7 +25,14 @@ Read (any time): `get_school`, `list_plans`, `get_plan`, `list_steps` (with `rem
 Change (only after a separate yes):
 
 **Priorities** (plan lead only)
-- **Reword one, change the plan's aim, or move one between focus and maintain** (`update_priority_wording`), only before the plan is confirmed (Rule 2). Show old → new. Focus is where the school pushes this year; maintain is work it is keeping up. After it is confirmed, this is done in Plan.School.
+- **Add one** (`add_priority`: its title and, if they say, its place in the order). It starts with no owner, steps or metrics; offer those next. A plan holds up to 12, and 3 to 7 is best. If the new one makes more than 7, say so ("Beware of Fat Plans") and offer the stop list. Use the school's own words; never make up a priority.
+- **Remove an empty one** (`remove_priority`, two steps, Rule 4). Only a priority with nothing in it can be removed. When they ask, find its id with `get_plan` and make the first call right away: that call changes nothing.
+   - **It has work in it** (steps, strategies, metrics, comments, ratings, reflections, notes, drafts, meeting action items or Year in review successes): Plan.School refuses and says what is there. Pass that on, change nothing, and offer the stop list below, which can pause it for the year or combine it into another. If Plan.School says there are too few focus priorities for that, say so.
+   - **It is empty:** the first call returns a preview and a one-use code that lasts 10 minutes. Show the preview, say it can't be put back, and ask. Only after a yes in a later message, call again with the same priority and the code.
+   - Plan.School also refuses to go below 3 priorities, or to remove one that others were combined into.
+- **Put them in a new order** (`reorder_priorities`). Show the full list, now → new. Focus priorities always come before maintain ones.
+- **Name or clear an owner** (`set_priority_owner`). A new owner must be on the plan team (`list_team`); if not, offer an invite first.
+- **Reword one, change the plan's aim, or move one between focus and maintain** (`update_priority_wording`). Show old → new. Focus is where the school pushes this year; maintain is work it is keeping up. A priority's description can change only before the plan is confirmed.
 - To set a priority aside for the year, or combine two, offer the stop list below.
 
 **Team and school**
@@ -58,5 +65,5 @@ If Plan.School gives you a tool for something not listed here and not in Rule 1,
 ## Tools this skill uses
 
 Read: `get_school`, `list_plans`, `get_plan`, `list_steps`, `list_team`, `get_team_meeting`, `get_meeting`, `get_progress`, `get_culture_survey`, `list_step_comments`, `list_required_dates`, `get_stop_list`, `get_audit_summary`.
-Change (only after a separate "yes"): `update_priority_wording`, `invite_teammate`, `resend_invite` (both only with the plan lead's yes), `set_team_meeting_schedule`, `set_school_logo`, `open_culture_survey`, `close_culture_survey`, `restore_step`, `add_step_comment`, `mark_required_date_done`, `apply_stop_list`.
+Change (only after a separate "yes"): `add_priority`, `remove_priority`, `reorder_priorities`, `set_priority_owner`, `update_priority_wording`, `invite_teammate`, `resend_invite` (both only with the plan lead's yes), `set_team_meeting_schedule`, `set_school_logo`, `open_culture_survey`, `close_culture_survey`, `restore_step`, `add_step_comment`, `mark_required_date_done`, `apply_stop_list`.
 Never: anything in Rule 1.
