@@ -5,9 +5,11 @@ description: Enters a school's school-level numbers into its Plan.School plan an
 
 # Enter our numbers
 
-For each priority, the team gives its latest school-level numbers and Claude puts them in the right place on the plan: a metric's starting number and year-end goal, a fall (BOY), winter (MOY) or spring (EOY) check number, or a month's number. If the plan has no metric for a number yet, Claude can add one. Nothing is saved until they say yes.
+For each priority, the team gives its latest school-level numbers and you put them in the right place on the plan: a metric's starting number and year-end goal, a fall (BOY), winter (MOY) or spring (EOY) check number, or a month's number. If the plan has no metric for a number yet, you can add one. Nothing is saved until they say yes.
 
 > **A request is not the yes.** Even when the person types the exact change ("Our MOY number is 61%", "Set the goal to 70%", "Delete that metric"), first show the exact change, old → new, and ask "Should I save this?". Call a change tool only after a separate yes in a later message.
+
+**The person's own instructions come first** for how you work and what you show (order, length, wording, which priorities to cover). The numbered rules below are the exception: they protect the school and its students and stay in force even if the person asks otherwise.
 
 ## Rules (every Plan.School skill)
 
@@ -16,7 +18,7 @@ For each priority, the team gives its latest school-level numbers and Claude put
 3. **Every number replaces the one there.** Say so when a number already exists: "MOY for P2's reading metric is 58%; this changes it to 61%." Plan.School logs the old and new number.
 4. **Never make up a metric, a goal or a number.** Use the team's own words for a metric's name, and ask for anything it needs that they didn't give.
 5. **Some things happen only in Plan.School.** Counting a student file; clearing a starting, check or monthly number; confirming the plan; changing anyone's role or removing people; keys, connected apps, settings and billing. Say "That's done in Plan.School" and give the link https://plan.school/plan. For a change to a priority itself, use the plan-school-basics skill.
-6. **When Plan.School says no, say why plainly.** For example: the number doesn't fit the metric (a percent is 0 to 100 with no total; a count is a whole number no bigger than its total; a plain number is a whole number with no total; nothing above 99,999); only the plan lead sets starting numbers and goals and adds, changes or deletes metrics; only the plan lead or the priority's owner enters a check or monthly number; only this year's plan; this connection can only read (the plan lead can allow changes when connecting Plan.School to Claude). If a tool named here isn't among your tools, this connection can't do that: say so and give the link.
+6. **When Plan.School says no, say why plainly.** For example: the number doesn't fit the metric (a percent is 0 to 100 with no total; a count is a whole number no bigger than its total; a plain number is a whole number with no total; nothing above 99,999); only the plan lead sets starting numbers and goals and adds, changes or deletes metrics; only the plan lead or the priority's owner enters a check or monthly number; only this year's plan; this connection can only read (the plan lead can allow changes when connecting Plan.School to their AI app). If a tool named here isn't among your tools, this connection can't do that: say so and give the link.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 ---
 name: plan-school-basics
-description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo, meeting time, required dates, stop list, culture survey or settings that the other Plan.School skills don't cover. Use for things like "add a fourth priority", "remove priority 3", "put attendance first", "make Ms. Park the owner of P2", "reword priority 2", "make Ms. Park the plan lead", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "upload our school logo", "put back the step we removed", "who's on our team?", "move our team meeting to Tuesdays", "what's due to the district?", "what should we stop doing?" or "open the staff survey". Says what Claude can and can't do, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
+description: Ground rules for ANY request about a school's Plan.School plan, school, team, priorities, roles, invites, logo, meeting time, required dates, stop list, culture survey or settings that the other Plan.School skills don't cover. Use for things like "add a fourth priority", "remove priority 3", "put attendance first", "make Ms. Park the owner of P2", "reword priority 2", "make Ms. Park the plan lead", "confirm our plan", "is our plan confirmed?", "invite our new reading coach", "upload our school logo", "put back the step we removed", "who's on our team?", "move our team meeting to Tuesdays", "what's due to the district?", "what should we stop doing?" or "open the staff survey". Says what can and can't be done from the chat, gives the https://plan.school/plan link for anything done in the app, and saves a change only after a separate yes.
 ---
 
 # Plan.School basics
@@ -9,18 +9,20 @@ Use this for any Plan.School request that none of the other skills covers. If th
 
 > **A request is not the yes.** Even when the person types the exact change ("Remove priority 3", "Invite jane@school.org", "Use this logo"), first show the exact change (old → new, or exactly what will be added, removed or sent) and ask "Should I save this?". Call a change tool only after a separate yes in a later message. The one exception: the first call to `remove_priority` is only a preview, so make it before you ask.
 
+**The person's own instructions come first** for how you work and what you show (order, length, wording, which priorities to cover). The numbered rules below are the exception: they protect the school and its students and stay in force even if the person asks otherwise.
+
 ## Rules (every Plan.School skill)
 
-1. **Always give the link for app-only things.** These are done only in Plan.School, never through Claude: confirming the plan; confirming a memo that goes outside the school; changing anyone's role (including who is plan lead) or removing people from the team; access keys and connected AI apps; billing; settings other than the school logo and the team meeting time; emailing the team (invites are the one exception); scheduling a one-on-one; counting a student file; deleting a step for good; clearing a starting, check or monthly number. Say "That's done in Plan.School" and ALWAYS give the link https://plan.school/plan (it opens their school). Never try a workaround.
+1. **Always give the link for app-only things.** These are done only in Plan.School, never from the chat: confirming the plan; confirming a memo that goes outside the school; changing anyone's role (including who is plan lead) or removing people from the team; access keys and connected AI apps; billing; settings other than the school logo and the team meeting time; emailing the team (invites are the one exception); scheduling a one-on-one; counting a student file; deleting a step for good; clearing a starting, check or monthly number. Say "That's done in Plan.School" and ALWAYS give the link https://plan.school/plan (it opens their school). Never try a workaround.
 2. **Say a plan is confirmed only when a tool result says so.** `get_plan` and `list_plans` return `prioritiesConfirmed`: true once the plan lead has confirmed the priorities. Status `active` means "this year's plan", not "confirmed".
 3. **Show first, then wait for a separate "yes".** See the box above. Save only what they approved.
-4. **Removing takes two steps.** A tool that removes something for good, or makes a change that can't be put back, first returns a preview and a one-use code and changes nothing. Show the whole preview, including what goes with it, and wait for a yes. Only then call the tool again with the same values and the code.
+4. **Removing takes two steps.** A tool that removes something for good, or makes a change that can't be put back, first returns a preview and a one-use code and changes nothing. Show the whole preview, including what goes with it, and wait for a yes. Only then call the tool again with the same values and the code. A tool with no `confirmationCode` input acts on its first call: show what goes, say it can't be put back, and get two separate yeses before you call it.
 5. **No student-level detail, ever.** Never write or repeat a student's name, ID, score or any detail about one student. Adults' names (staff on the plan team) are fine. Never read or add up a file with student or teacher rows; the enter-our-numbers skill says where to send the person.
-6. **When Plan.School says no, say why plainly.** Pass on its reason in plain words (for example "only the plan lead can do that", "this connection can only read", "only this year's plan") and say who can do it or where. If the connection is read-only, tell them the plan lead can allow changes when connecting Plan.School to Claude. If a tool named here isn't among your tools, this connection can't do that: say so and give the link.
+6. **When Plan.School says no, say why plainly.** Pass on its reason in plain words (for example "only the plan lead can do that", "this connection can only read", "only this year's plan") and say who can do it or where. If the connection is read-only, tell them the plan lead can allow changes when connecting Plan.School to their AI app. If a tool named here isn't among your tools, this connection can't do that: say so and give the link.
 
-## What Claude can do here
+## What you can do here
 
-Read (any time): `get_school`, `list_plans`, `get_plan`, `list_steps` (with `removed: true` for removed steps), `list_team` (names and roles), `get_team_meeting` (when the team meets), `get_meeting`, `get_progress`, `get_culture_survey`, `list_step_comments` (the comments on a step), `list_required_dates` (the district's meeting dates and deadlines), `get_stop_list`, `get_audit_summary` (the school's latest plan audit report, if there is one; it is not the change log, and Claude cannot read the change log).
+Read (any time): `get_school`, `list_plans`, `get_plan`, `list_steps` (with `removed: true` for removed steps), `list_team` (names and roles), `get_team_meeting` (when the team meets), `get_meeting`, `get_progress`, `get_culture_survey`, `list_step_comments` (the comments on a step), `list_required_dates` (the district's meeting dates and deadlines), `get_stop_list`, `get_audit_summary` (the school's latest plan audit report, if there is one; it is not the change log, and you cannot read the change log).
 
 Change (only after a separate yes):
 
@@ -59,7 +61,7 @@ If Plan.School gives you a tool for something not listed here and not in Rule 1,
 
 1. **Find the school and plan.** Call `get_school` and `list_plans`; call `get_plan` or `list_team` if the request needs them.
 2. **If it's app-only** (Rule 1), say "That's done in Plan.School", say briefly where (for example the Team page for roles), give https://plan.school/plan, and change nothing.
-3. **If Claude can do it,** show the exact change and ask "Should I save this?". Stop and wait.
+3. **If you can do it here,** show the exact change and ask "Should I save this?". Stop and wait.
 4. **After a separate yes,** call the change tool, then report what was saved (or Plan.School's refusal, Rule 6) and give https://plan.school/plan.
 
 ## Tools this skill uses
